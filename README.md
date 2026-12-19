@@ -30,26 +30,14 @@ Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Yo
 
 ## Deploy a live demo
 
-The repository includes a Render Blueprint at `render.yaml` for the API. The frontend can be deployed separately to Vercel.
+The app can run entirely on Vercel: the React frontend is served as a static build and the Express API runs as a serverless function.
 
-1. Create a **private** GitHub repository, then push this project from its folder:
+1. Import this repository into Vercel and keep the project root at the repository root. Vercel reads `vercel.json` for the install, build, and output settings.
+2. Deploy without environment variables for demo mode. The analyzer uses local scoring; accounts and saved history stay disabled.
+3. Optionally add `MONGODB_URI` and a random `JWT_SECRET` of at least 32 characters to enable accounts and saved history. Add `OPENAI_API_KEY` to enable AI-generated analysis. Set these only as server environment variables in Vercel, never as `VITE_` variables.
+4. The API health check is available at `<Vercel deployment URL>/api/health`.
 
-   ```powershell
-   git init
-   git add .
-   git commit -m "Initial Resume Insight project"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-private-repo>.git
-   git push -u origin main
-   ```
-
-   `.env` files are ignored by Git. Never force-add them.
-2. In Render, create a **Blueprint** from that repository and select `render.yaml`. Set `MONGODB_URI` to your Atlas connection string if you want account registration and saved history. Render generates `JWT_SECRET` automatically. Set the initial `CLIENT_URL` to `http://localhost:5173` and deploy the API.
-3. In Vercel, import the same repository and set the project **Root Directory** to `client`. Add `VITE_API_BASE_URL` using the Render API URL (for example, `https://resume-insight-api.onrender.com`) and deploy.
-4. Copy the Vercel production URL into Render's `CLIENT_URL` environment variable, then redeploy the API. The API health check is available at `<Render API URL>/api/health`.
-5. The Vercel deployment URL is the live demo link. Render's free service may take a little time to wake up after inactivity.
-
-Never put MongoDB credentials, JWT secrets or OpenAI keys in frontend variables or source control. OpenAI is optional; the live demo uses local scoring if no API key is configured.
+Resume PDFs must be 4 MB or smaller on Vercel to stay within the serverless request-size limit. Never put MongoDB credentials, JWT secrets or OpenAI keys in frontend variables or source control.
 
 ## Publish a demo video
 
