@@ -30,7 +30,7 @@ Open the Vite URL printed in the terminal (normally `http://localhost:5173`). Yo
 
 ## Deploy a live demo
 
-The app can run entirely on Vercel: the React frontend is served as a static build and the Express API runs as a serverless function.
+The app runs as two Vercel Services under one deployment URL: the React frontend is served as a static build, and `/api/*` requests are routed to the Express API.
 
 1. Import this repository into Vercel and keep the project root at the repository root. Vercel reads `vercel.json` for the install, build, and output settings.
 2. Deploy without environment variables for demo mode. The analyzer uses local scoring; accounts and saved history stay disabled.

@@ -1,5 +1,22 @@
 {
-  "installCommand": "npm ci --prefix server && npm ci --prefix client",
-  "buildCommand": "npm --prefix client run build",
-  "outputDirectory": "client/dist"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "client/",
+      "framework": "vite",
+      "installCommand": "npm ci",
+      "buildCommand": "npm run build",
+      "outputDirectory": "dist"
+    },
+    "backend": {
+      "root": "server/",
+      "framework": "express",
+      "entrypoint": "src/app.js",
+      "installCommand": "npm ci"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": { "service": "backend" } },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ]
 }

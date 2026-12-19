@@ -4,6 +4,7 @@ import helmet from "helmet";
 import multer from "multer";
 import rateLimit from "express-rate-limit";
 import pdf from "pdf-parse/lib/pdf-parse.js";
+import { connectDatabase } from "./config/database.js";
 import authRoutes from "./routes/auth.js";
 import analysisRoutes from "./routes/analyses.js";
 import { analyzeResume } from "./services/analyzer.js";
@@ -22,6 +23,11 @@ const upload = multer({
 app.use(helmet());
 app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json({ limit: "1mb" }));
+let databaseReady;
+app.use((req, res, next) => {
+  databaseReady ??= connectDatabase();
+  databaseReady.then(() => next()).catch(next);
+});
 app.use("/api", rateLimit({ windowMs: 15 * 60 * 1000, limit: 100, standardHeaders: "draft-7", legacyHeaders: false }));
 const analysisLimit = process.env.OPENAI_API_KEY?.trim() ? 10 : 30;
 const analysisRateLimit = rateLimit({

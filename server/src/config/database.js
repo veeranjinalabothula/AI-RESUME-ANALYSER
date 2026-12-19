@@ -1,6 +1,13 @@
 import mongoose from "mongoose";
 
-export async function connectDatabase() {
+let connectionPromise;
+
+export function connectDatabase() {
+  connectionPromise ??= connectDatabaseOnce();
+  return connectionPromise;
+}
+
+async function connectDatabaseOnce() {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) {
     console.info("MONGODB_URI is not set; starting in demo mode.");
